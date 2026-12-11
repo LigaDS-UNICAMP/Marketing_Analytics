@@ -1,1 +1,36 @@
+# Credenciais e variáveis de ambiente (CRÍTICO para tokens de API)
+.env
+.env.*
+*.pem
+*.key
+secrets.json
 
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook / Google Colab checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Bases extraídas localmente com dados sensíveis/privados (opcional)
+dados_mkt.csv
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
