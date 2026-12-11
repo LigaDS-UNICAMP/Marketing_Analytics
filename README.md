@@ -1,117 +1,77 @@
-# 📊 [Nome do Projeto]
+# 📊 Marketing Analytics — Análise de Redes Sociais da Liga
 
-![UNICAMP](https://img.shields.io/badge/Institui%C3%A7%C3%A3o-UNICAMP-red)
-![LigaDS](https://img.shields.io/badge/Liga-LigaDS-blue)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
-
-> **Resumo Executivo:** Escreva aqui em 2 ou 3 linhas qual problema de negócio ou pesquisa este projeto resolve, qual base de dados foi utilizada e qual o principal entregável (ex: modelo preditivo, dashboard interativo, análise de segmentação).
-
-🔗 **[Acesse o Dashboard Interativo (Live Demo)](#)** *(adicione o link do Streamlit Cloud quando publicar)*
+## 📌 Visão Geral do Projeto
+O **Marketing Analytics** é um projeto voltado à coleta automatizada, tratamento e análise estratégica de dados das redes sociais da **Liga de Data Science da Unicamp (`@ligadsunicamp`)**[cite: 17, 23, 32]. O objetivo central é superar as limitações das métricas nativas das plataformas, extraindo dados diretamente via APIs REST para gerar insumos orientados a dados que apoiem o planejamento de conteúdo e engajamento do time de marketing[cite: 17, 32].
 
 ---
 
-## 📌 Contexto e Objetivos
-
-Explique brevemente o cenário do problema e liste os objetivos principais do projeto:
-
-- **Objetivo 1:** Realizar a limpeza, tratamento e análise exploratória dos dados (EDA).
-- **Objetivo 2:** Identificar padrões e gerar insights acionáveis sobre [tema].
-- **Objetivo 3:** Construir e validar um modelo de Machine Learning / aplicação interativa.
+## 🎯 Objetivos e Escopo
+* **Integração com APIs REST:** Configurar fluxos de autenticação OAuth 2.0 e consumir endpoints oficiais da **Instagram Graph API** e da **LinkedIn API**[cite: 19, 22, 32, 33].
+* **Extração de Métricas e Insights:** Coletar metadados da conta e métricas individuais de desempenho das publicações (alcance, visualizações, curtidas, comentários, salvamentos, compartilhamentos, visitas ao perfil e tempo de retenção em vídeos/Reels)[cite: 24, 33].
+* **Engenharia de Recursos e Tratamento:** Padronizar registros históricos, ajustar fusos horários (`UTC` para `America/Sao_Paulo`) e calcular KPIs como **Taxa de Engajamento por Alcance (ERR)**, taxa de conversão em visitas ao perfil e qualidade de interação[cite: 29, 30, 32, 33].
+* **Análise Exploratória e Visualização:** Identificar padrões sazonais, os melhores dias e horários para publicação e os formatos de mídia de maior performance (`IMAGE`, `VIDEO`/`REELS` e `CAROUSEL_ALBUM`)[cite: 26, 27, 28, 29, 30, 33].
 
 ---
 
-## 🗂️ Estrutura do Repositório
-
-```text
-├── data/               # Bases de dados brutas e tratadas (.csv, .parquet)
-├── images/             # Gráficos e capturas de tela utilizados na documentação
-├── notebook/           # Jupyter Notebooks com a exploração e modelagem
-├── src/                # Scripts Python da aplicação (ex: app.py em Streamlit)
-├── .gitignore          # Arquivos ignorados pelo controle de versão
-├── requirements.txt    # Dependências e bibliotecas do projeto
-└── README.md           # Documentação principal do projeto
-```
+## 🔍 Principais Descobertas e Limitações Técnicas
+* **Limitação da API do LinkedIn:** Durante a integração via endpoint `/v2/userinfo`, verificou-se que o acesso gratuito retorna apenas dados do perfil pessoal autenticado, exigindo aprovação em programas pagos/parceiros para leitura de métricas de páginas organizacionais (*Company Pages*)[cite: 20]. Por isso, o pipeline analítico concentrou-se nos dados completos extraídos do Instagram[cite: 23, 24, 26].
+* **Panorama Geral (Instagram):** Foram consolidadas **190.257 visualizações totais**, **63.999 contas alcançadas** e **6.057 curtidas**, com picos expressivos de alcance registrados em maio/2024 e outubro/2025[cite: 26].
+* **Melhores Horários e Dias:** **Quinta-feira** (especialmente às 14h), **Domingo** (pico às 18h) e **Sábado** (picos às 16h e 22h) destacaram-se como os dias de maior alcance médio[cite: 27].
+* **Performance por Formato de Mídia:**
+  * **Vídeos / Reels:** Lideram a média de interações totais por publicação (especialmente às quintas-feiras) e apresentam a maior taxa de compartilhamento (*Share Rate*)[cite: 28, 30].
+  * **Imagens Estáticas:** Apresentam a maior taxa média de conversão de alcance para visitas ao perfil (> 2%) e a maior taxa de comentários por curtida (*Comment Rate*)[cite: 29, 30].
 
 ---
 
-## 🚀 Cronograma de Desenvolvimento (Sprints)
-
-### 🔹 Sprint 1 — Entendimento do Problema e Análise Exploratória (EDA)
-- **Fonte dos Dados:** [Nome do Dataset e link]
-- **Principais etapas:** Tratamento de valores ausentes, análise de distribuições, correlações e levantamento de hipóteses.
-- **Notebook:** `notebook/01_exploracao_dados.ipynb`
-
-### 🔹 Sprint 2 — Modelagem e Avaliação
-- **Abordagem:** [Regressão / Classificação / Clusterização]
-- **Métricas avaliadas:** [Ex: RMSE, R², F1-Score, ROC-AUC]
-- **Resultado:** O modelo [Nome do Modelo] atingiu [valor da métrica], superando o baseline em [X%].
-
-### 🔹 Sprint 3 — Deploy e Visualização Interativa
-- **Ferramenta:** Streamlit (`src/app.py`)
-- **Funcionalidades:** Filtros dinâmicos, visualização de KPIs e simulação de previsões em tempo real.
+## ⚙️ Tecnologias Utilizadas
+* **Linguagem:** Python 3.10+[cite: 32, 33]
+* **Integração Web / APIs:** `requests`, `json` (Instagram Graph API v17.0 / v20.0 / v24.0 e LinkedIn API v2)[cite: 20, 23, 33]
+* **Manipulação e Análise de Dados:** `pandas`, `numpy`[cite: 32, 33]
+* **Visualização de Dados:** `matplotlib`, `seaborn`[cite: 33]
+* **Ambiente de Desenvolvimento:** Jupyter Notebook / Google Colab[cite: 33]
 
 ---
 
-## 💡 Principais Insights e Resultados
+## 🚀 Como Executar o Projeto
 
-*(Substitua pelos gráficos salvos na pasta `images/` e destaque as descobertas mais relevantes)*
-
-![Exemplo de Gráfico](images/seu_grafico_aqui.png)
-
-- **Insight 1:** [Descreva uma descoberta clara apoiada pelos números].
-- **Insight 2:** [Descreva outra descoberta relevante].
-
----
-
-## ▶️ Como Executar Localmente (Passo a Passo)
-
-> **Pré-requisitos:** Ter o [Python](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"* na instalação) e o [Git](https://git-scm.com/downloads) instalados no computador.
-
-1. **Abra o terminal na pasta desejada:**
-   * No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: `Documentos`), clique na barra de endereço lá em cima, digite `cmd` e pressione **Enter**.
-
-2. **Baixe o projeto (clone) e entre na pasta dele:**
-   *(Execute um comando por vez, apertando **Enter** após cada linha)*
+1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/LigaDS-UNICAMP/[nome-do-repositorio].git
-   ```
-   ```bash
-   cd [nome-do-repositorio]
+   git clone [https://github.com/seu-usuario/marketing-analytics.git](https://github.com/seu-usuario/marketing-analytics.git)
+   cd marketing-analytics
    ```
 
-3. **Crie um ambiente virtual isolado (`venv`):**
+2. **Crie e ative um ambiente virtual:**
    ```bash
    python -m venv venv
+   # No Linux/macOS:
+   source venv/bin/activate
+   # No Windows:
+   venv\Scripts\activate
    ```
 
-4. **Ative o ambiente virtual:**
-   * **No Windows (Prompt de Comando / CMD):**
-```bash
-venv\Scripts\activate
-```
-   * **No Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-   *(Você saberá que funcionou quando aparecer `(venv)` no início da linha do terminal.)*
-
-5. **Instale as bibliotecas necessárias:**
+3. **Instale as dependências:**
    ```bash
    pip install -r requirements.txt
    ```
 
-6. **Execute a aplicação interativa:**
-   ```bash
-   streamlit run src/app.py
+4. **Configure as credenciais de API:**
+   Crie um arquivo `.env` na raiz do projeto (não versionado) com os tokens obtidos no portal **Meta for Developers** e **LinkedIn Developers**:
+   ```env
+   IG_USER_ID=seu_instagram_business_id
+   META_APP_ID=seu_app_id
+   META_APP_SECRET=sua_chave_secreta
+   META_ACCESS_TOKEN=seu_token_de_longa_duracao
    ```
-   * Se o terminal pedir seu e-mail na primeira vez, basta apertar **Enter** em branco. O dashboard abrirá automaticamente no navegador (`http://localhost:8501`).
+
+5. **Execute os Notebooks:**
+   Abra o notebook principal no Jupyter Notebook, VS Code ou Google Colab para executar o pipeline de extração (`dados_mkt.csv`) e visualizar os gráficos de insights[cite: 33].
 
 ---
 
 ## 👥 Equipe Responsável
-
-- **[Nome do Membro 1]** — *Project Owner / Modelagem* · [GitHub](https://github.com/)
-- **[Nome do Membro 2]** — *Análise Exploratória / Visualização* · [GitHub](https://github.com/)
-- **Liga de Ciência de Dados (UNICAMP)** — *Gestão & Revisão Técnica*
+* **João Fernando de Barros Gamba** *(Responsável pelo Projeto)*[cite: 16, 32]
+* **Adriano Kenzo Osako Camargo**[cite: 16]
+* **Arthur Luiz Lopes Araujo**[cite: 16]
+* **Beatriz Heimy Shirosaki Yanagihara**[cite: 16]
+* **Enzo Outa Paiva**[cite: 16]
+* **Maria Eduarda de Souza Gomes**[cite: 16]
